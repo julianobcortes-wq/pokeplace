@@ -131,7 +131,7 @@ describe("Supabase & Cloudflare zero-touch deploy helpers", () => {
 
   it("resolves Supabase project ref from env, URL, or supabase/config.toml", () => {
     const toml = readFileSync(join(ROOT, "supabase/config.toml"), "utf8");
-    expect(resolveSupabaseProjectRef({}, toml)).toBe("cduyvlmlvcdpypilkcir");
+    expect(resolveSupabaseProjectRef({}, toml)).toBe("gddrfwxkhoghrizhxxkp");
     expect(resolveSupabaseProjectRef({ SUPABASE_URL: "https://abcdefghijklmno.supabase.co" }, toml)).toBe(
       "abcdefghijklmno",
     );
@@ -181,14 +181,14 @@ describe("Supabase & Cloudflare zero-touch deploy helpers", () => {
     expect(s).toMatch(/^[a-f0-9]{64}$/);
 
     const payload = buildWorkerSecretsPayload({
-      supabaseUrl: "https://cduyvlmlvcdpypilkcir.supabase.co",
+      supabaseUrl: "https://gddrfwxkhoghrizhxxkp.supabase.co",
       supabasePublishableKey: "pk-test",
       supabaseServiceRoleKey: "sr-test",
       appPublicUrl: "https://pokeplace.demo.workers.dev",
       env: {},
     });
     expect(payload["CRON_SECRET"]).toMatch(/^[a-f0-9]{64}$/);
-    expect(payload["SUPABASE_URL"]).toBe("https://cduyvlmlvcdpypilkcir.supabase.co");
+    expect(payload["SUPABASE_URL"]).toBe("https://gddrfwxkhoghrizhxxkp.supabase.co");
     expect(payload["SUPABASE_SERVICE_ROLE_KEY"]).toBe("sr-test");
     expect(payload["MP_ACCESS_TOKEN"]).toBeUndefined();
   });
