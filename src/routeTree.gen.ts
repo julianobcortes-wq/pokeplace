@@ -16,6 +16,7 @@ import { Route as BuscaRouteImport } from './routes/busca'
 import { Route as CanaisRouteImport } from './routes/canais'
 import { Route as CarrinhoRouteImport } from './routes/carrinho'
 import { Route as CompraGarantidaRouteImport } from './routes/compra-garantida'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as RankingRouteImport } from './routes/ranking'
@@ -68,6 +69,11 @@ const CarrinhoRoute = CarrinhoRouteImport.update({
 const CompraGarantidaRoute = CompraGarantidaRouteImport.update({
   id: '/compra-garantida',
   path: '/compra-garantida',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlanosRoute = PlanosRouteImport.update({
@@ -176,6 +182,7 @@ export interface FileRoutesByFullPath {
   '/canais': typeof CanaisRoute
   '/carrinho': typeof CarrinhoRoute
   '/compra-garantida': typeof CompraGarantidaRoute
+  '/faq': typeof FaqRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
   '/ranking': typeof RankingRoute
@@ -203,6 +210,7 @@ export interface FileRoutesByTo {
   '/canais': typeof CanaisRoute
   '/carrinho': typeof CarrinhoRoute
   '/compra-garantida': typeof CompraGarantidaRoute
+  '/faq': typeof FaqRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
   '/ranking': typeof RankingRoute
@@ -232,6 +240,7 @@ export interface FileRoutesById {
   '/canais': typeof CanaisRoute
   '/carrinho': typeof CarrinhoRoute
   '/compra-garantida': typeof CompraGarantidaRoute
+  '/faq': typeof FaqRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
   '/ranking': typeof RankingRoute
@@ -261,6 +270,7 @@ export interface FileRouteTypes {
     | '/canais'
     | '/carrinho'
     | '/compra-garantida'
+    | '/faq'
     | '/planos'
     | '/privacidade'
     | '/ranking'
@@ -288,6 +298,7 @@ export interface FileRouteTypes {
     | '/canais'
     | '/carrinho'
     | '/compra-garantida'
+    | '/faq'
     | '/planos'
     | '/privacidade'
     | '/ranking'
@@ -316,6 +327,7 @@ export interface FileRouteTypes {
     | '/canais'
     | '/carrinho'
     | '/compra-garantida'
+    | '/faq'
     | '/planos'
     | '/privacidade'
     | '/ranking'
@@ -345,6 +357,7 @@ export interface RootRouteChildren {
   CanaisRoute: typeof CanaisRoute
   CarrinhoRoute: typeof CarrinhoRoute
   CompraGarantidaRoute: typeof CompraGarantidaRoute
+  FaqRoute: typeof FaqRoute
   PlanosRoute: typeof PlanosRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   RankingRoute: typeof RankingRoute
@@ -408,6 +421,13 @@ declare module '@tanstack/react-router' {
       path: '/compra-garantida'
       fullPath: '/compra-garantida'
       preLoaderRoute: typeof CompraGarantidaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/planos': {
@@ -577,6 +597,7 @@ const rootRouteChildren: RootRouteChildren = {
   CanaisRoute: CanaisRoute,
   CarrinhoRoute: CarrinhoRoute,
   CompraGarantidaRoute: CompraGarantidaRoute,
+  FaqRoute: FaqRoute,
   PlanosRoute: PlanosRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   RankingRoute: RankingRoute,

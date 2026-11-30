@@ -1,7 +1,8 @@
 # Estado de Execução Autônoma — PokePlace
 
-- **Timestamp (UTC)**: 2026-11-30T17:16:00Z
-- **Branch atual**: `cursor/sealed-pokedex-images-e7e3` (foto de lacrado copiada do Pokédex da Liga Pokémon; anúncio sem upload de foto)
+- **Timestamp (UTC)**: 2026-11-30T18:30:00Z
+- **Branch atual**: `cursor/seo-faq-nextcg-4637` (SEO: oferta no HTML inicial, canônico https://nextcg.com.br, sitemap e FAQ)
+- **Branch anterior**: `cursor/sealed-pokedex-images-e7e3`
 - **Branch anterior**: `main` (PR #9 `cursor/complete-marketplace-3347` verificado no CI e mesclado)
 - **Status geral**: **CONCLUÍDO (Fases 0 a 7 + Auditoria Independente Final + Merge em `main`)** — restam exclusivamente ações externas do proprietário.
 - **Último marco concluído**: CI / verify verde no PR #9, merge em `main` e preview tunnel mantido ativo em `main`.

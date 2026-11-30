@@ -13,7 +13,7 @@ import { ConditionGuide } from "@/components/ConditionGuide";
 import { ListingPhotos } from "@/components/ListingPhotos";
 import { OfferModal } from "@/components/OfferModal";
 import { Button } from "@/components/ui/button";
-import { getCard } from "@/lib/catalog.functions";
+import { getCard, getCardOffers } from "@/lib/catalog.functions";
 import { getCardQuote, type CardQuote } from "@/lib/pricing/quote";
 import { convertToBrl, fxRateToBrl, getFxRatesFn, type FxRates } from "@/lib/pricing/fx";
 import { buildReferenceSeries } from "@/lib/pricing/series";
@@ -26,20 +26,31 @@ import { useAuth } from "@/hooks/useAuth";
 import { BRAND, CONDITIONS, LANGUAGES, FINISHES, money } from "@/lib/format";
 import { CONDITION_PRICE_FACTORS } from "@/lib/marketplace/grading";
 import { isSealedProduct } from "@/lib/marketplace/sealed";
+import { productJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/carta/$cardId")({
   loader: async ({ params }) => {
     const card = await getCard({ data: { id: params.cardId } });
     if (!card) throw notFound();
     const sealed = isSealedProduct({ supertype: card.supertype, setId: card.set_id });
-    const [quote, fx] = await Promise.all([
+    const [quote, fx, offers] = await Promise.all([
       sealed ? Promise.resolve(undefined) : getCardQuote({ data: { id: params.cardId } }),
       getFxRatesFn(),
+      getCardOffers({ data: { id: params.cardId } }),
     ]);
-    return { card, quote, fx };
+    return { card, quote, fx, offers };
   },
   head: ({ loaderData }) => {
     const c = loaderData?.card;
+    const offers = loaderData?.offers ?? [];
+    const jsonLd = c
+      ? productJsonLd({
+          id: c.id,
+          name: c.name,
+          image: c.image_large ?? c.image_small,
+          offers,
+        })
+      : null;
     return {
       meta: [
         { title: c ? `${c.name} #${c.number} — ${c.card_sets?.name} | ${BRAND.name}` : `Carta | ${BRAND.name}` },
@@ -53,13 +64,14 @@ export const Route = createFileRoute("/carta/$cardId")({
         { name: "twitter:card", content: "summary_large_image" },
         ...(c?.image_large ? [{ property: "og:image", content: c.image_large }, { name: "twitter:image", content: c.image_large }] : []),
       ],
+      ...(jsonLd ? { scripts: [{ type: "application/ld+json", children: jsonLd }] } : {}),
     };
   },
   component: CardPage,
 });
 
 function CardPage() {
-  const { card, quote, fx } = Route.useLoaderData();
+  const { card, quote, fx, offers: loadedOffers } = Route.useLoaderData();
   const sealed = isSealedProduct({ supertype: card.supertype, setId: card.set_id });
   const cart = useCart();
   const { roles } = useAuth();
@@ -69,20 +81,17 @@ function CardPage() {
   const supabaseReady = isSupabaseConfigured();
   const demo = isDemoMode() && !supabaseReady;
 
-  const { data: offers = [], isLoading } = useQuery({
+  const { data: offers = loadedOffers, isLoading } = useQuery({
     queryKey: ["offers", card.id, demo],
     enabled: supabaseReady || demo,
+    initialData: loadedOffers,
     queryFn: async () => {
       if (demo) {
         return getDemoCardOffers(card.id, fx.USD);
       }
-      try {
-        const { data, error } = await supabase.rpc("get_card_offers", { _card_id: card.id });
-        if (error) return [];
-        return data ?? [];
-      } catch {
-        return [];
-      }
+      const { data, error } = await supabase.rpc("get_card_offers", { _card_id: card.id });
+      if (error) throw error;
+      return data ?? [];
     },
   });
 
@@ -180,7 +189,7 @@ function CardPage() {
                     <>
                       <p className="num mt-1 text-4xl font-bold">{money(Number(best.price), best.currency)}</p>
                       <p className="mt-1 text-xs opacity-70">
-                        {sealed ? "Lacrado" : CONDITIONS[best.condition]} · {LANGUAGES[best.language] ?? best.language} · {best.store_name}
+                        {sealed ? "Lacrado" : CONDITIONS[best.condition]} · {LANGUAGES[best.language] ?? best.language} · {best.store_name} · {best.quantity} em estoque
                       </p>
                     </>
                   ) : (

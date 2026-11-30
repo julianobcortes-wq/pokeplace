@@ -3,6 +3,10 @@
   "compatibility_date": "2025-09-01",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
+  "routes": [
+    { "pattern": "nextcg.com.br", "custom_domain": true },
+    { "pattern": "www.nextcg.com.br", "custom_domain": true }
+  ],
   "observability": {
     "enabled": true
   },

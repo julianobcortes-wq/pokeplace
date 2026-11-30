@@ -16,6 +16,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { getPublicRuntimeConfig } from "../lib/runtime-config";
 import { isDemoMode } from "../lib/demo-mode";
+import { canonicalUrl } from "../lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -80,7 +81,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   loader: () => getPublicRuntimeConfig(),
   staleTime: Infinity,
-  head: ({ loaderData }) => ({
+  head: ({ loaderData, matches }) => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -103,6 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" },
+      { rel: "canonical", href: canonicalUrl(matches[matches.length - 1]?.pathname ?? "/") },
       { rel: "icon", href: `${(import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? "/"}favicon.png`, type: "image/png" },
       { rel: "apple-touch-icon", href: `${(import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? "/"}favicon.png` },
     ],

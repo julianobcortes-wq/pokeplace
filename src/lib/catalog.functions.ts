@@ -17,6 +17,7 @@ import { tcgdexOutboundBudget } from "./rolling-budget";
 import { isDemoMode } from "./demo-mode";
 import {
   DEMO_STORES,
+  getDemoCardOffers,
   getDemoLatestListings,
   getDemoPublicStores,
   getDemoStoreBySlug,
@@ -87,6 +88,23 @@ async function enrichLocalCard(card: LocalCard): Promise<LocalCard> {
   cardMetaCache.set(card.id, { at: Date.now(), rarity: null, artist: null, types: null, subtypes: null });
   return card;
 }
+
+export const getCardOffers = createServerFn({ method: "GET" })
+  .inputValidator((d: { id: string }) => {
+    const id = String(d?.id ?? "").trim();
+    if (!id || id.length > 80) throw new Error("Carta inválida");
+    return { id };
+  })
+  .handler(async ({ data }) => {
+    if (!dbConfigured()) return isDemoMode() ? getDemoCardOffers(data.id) : [];
+    try {
+      const { data: rows, error } = await publicDb().rpc("get_card_offers", { _card_id: data.id });
+      if (error || !rows) return [];
+      return rows;
+    } catch {
+      return [];
+    }
+  });
 
 export const getCard = createServerFn({ method: "GET" })
   .inputValidator((d: { id: string }) => d)

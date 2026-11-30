@@ -10,6 +10,7 @@ import {
   sensitiveEndpointRateLimiter,
   withSecurityHeaders,
 } from "./lib/rate-limit";
+import { canonicalRedirect } from "./lib/seo";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -63,7 +64,22 @@ export default {
       ).runtime?.cloudflare?.env;
       const globalEnv = (globalThis as { __env__?: unknown }).__env__;
       hydrateEnvFromBindings(env ?? reqRuntimeEnv ?? globalEnv);
+      const redirect = canonicalRedirect(request);
+      if (redirect) return withSecurityHeaders(redirect);
       const url = new URL(request.url);
+      if (url.pathname === "/sitemap.xml" && (request.method === "GET" || request.method === "HEAD")) {
+        const { buildSitemap } = await import("./lib/sitemap.server");
+        const xml = await buildSitemap();
+        return withSecurityHeaders(
+          new Response(request.method === "HEAD" ? null : xml, {
+            status: 200,
+            headers: {
+              "content-type": "application/xml; charset=utf-8",
+              "cache-control": "public, max-age=600",
+            },
+          }),
+        );
+      }
       const ip = extractClientIp(request);
 
       if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/_serverFn/")) {

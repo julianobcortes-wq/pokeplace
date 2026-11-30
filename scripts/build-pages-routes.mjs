@@ -41,6 +41,7 @@ const leafRoutes = [
   "seguranca",
   "termos",
   "privacidade",
+  "faq",
   "minha-loja",
   "admin",
 ];

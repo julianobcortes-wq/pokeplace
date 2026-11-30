@@ -404,6 +404,36 @@ export async function discoverCloudflareAccount({ token, explicitAccountId = "" 
   return String(accounts[0].id);
 }
 
+/**
+ * Keeps the apex and www custom hostnames on the worker.
+ * A deploy that only names the apex has dropped www before.
+ */
+export async function ensureWorkerCustomHostnames({ token, accountId, service, hostnames }) {
+  const existing = await cloudflareApiRequest({
+    token,
+    path: `/accounts/${encodeURIComponent(accountId)}/workers/domains`,
+  });
+  const rows = Array.isArray(existing) ? existing : [];
+  const have = new Set(rows.map((row) => String(row?.hostname ?? "").toLowerCase()));
+  const result = [];
+  for (const hostname of hostnames) {
+    const name = String(hostname).trim().toLowerCase();
+    if (!name) continue;
+    if (have.has(name)) {
+      result.push({ hostname: name, status: "present" });
+      continue;
+    }
+    await cloudflareApiRequest({
+      token,
+      path: `/accounts/${encodeURIComponent(accountId)}/workers/domains`,
+      method: "PUT",
+      body: { hostname: name, service, environment: "production" },
+    });
+    result.push({ hostname: name, status: "attached" });
+  }
+  return result;
+}
+
 export async function discoverWorkersSubdomain({ token, accountId }) {
   try {
     const result = await cloudflareApiRequest({

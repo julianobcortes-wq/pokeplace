@@ -32,6 +32,7 @@ describe("App routing", () => {
     "/seguranca",
     "/termos",
     "/privacidade",
+    "/faq",
   ];
 
   for (const path of routes) {
