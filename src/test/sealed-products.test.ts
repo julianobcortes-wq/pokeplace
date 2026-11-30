@@ -30,6 +30,13 @@ describe("sealed products", () => {
     expect(listingSubtitle({ sealed: false, setName: "Obsidian Flames", condition: "NM" })).toBe("Obsidian Flames · NM");
   });
 
+  it("wraps the thermometer call so a thenable builder cannot hide the store", () => {
+    const src = readFileSync("src/lib/catalog.functions.ts", "utf8");
+    const at = src.indexOf('rpc("get_seller_thermometer"');
+    expect(at).toBeGreaterThan(0);
+    expect(src.slice(at - 400, at)).toContain("Promise.resolve");
+  });
+
   it("stores unpriced sealed stock outside anon access and requires price > 0", () => {
     const sql = readFileSync("scripts/sql/all-migrations.sql", "utf8");
     const section = sql.slice(sql.indexOf("0019_sealed_products.sql"));

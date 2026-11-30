@@ -343,11 +343,11 @@ export const getStore = createServerFn({ method: "GET" })
       if (!store) return null;
       const [rep, thermo, listings, reviews] = await Promise.all([
         db.rpc("get_seller_trust", { _seller_id: store.id }),
-        (db as unknown as {
-          rpc: (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown[] | null; error: unknown }>;
-        })
-          .rpc("get_seller_thermometer", { _seller_id: store.id })
-          .catch(() => ({ data: null, error: null })),
+        Promise.resolve(
+          (db as unknown as {
+            rpc: (fn: string, args: Record<string, unknown>) => PromiseLike<{ data: unknown[] | null; error: unknown }>;
+          }).rpc("get_seller_thermometer", { _seller_id: store.id }),
+        ).catch(() => ({ data: null, error: null })),
         db
           .from("listings")
           .select("id,price,currency,condition,language,finish,quantity,card_id,cards(name,number,rarity,image_small,supertype,card_sets(id,name))")
