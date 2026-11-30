@@ -18,7 +18,7 @@ function DocumentHeadSync() {
           }
         }
       }
-      return "PokePlace — Marketplace e preços de cartas Pokémon";
+      return "NextTCG — Marketplace e preços de cartas Pokémon";
     },
   });
 

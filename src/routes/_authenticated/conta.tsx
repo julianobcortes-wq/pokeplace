@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_authenticated/conta")({
       { title: `Minha conta | ${BRAND.name}` },
       { name: "description", content: "Seus dados, privacidade e exclusão de conta." },
       { property: "og:title", content: "Minha conta" },
-      { property: "og:description", content: "Gerencie seus dados no PokePlace." },
+      { property: "og:description", content: "Gerencie seus dados no NextTCG." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -279,7 +279,7 @@ function Account() {
                 Salvar perfil no ranking
               </Button>
               <Link to="/ranking" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
-                <Trophy className="h-4 w-4" /> Ver Ranking PokePlace →
+                <Trophy className="h-4 w-4" /> Ver Ranking NextTCG →
               </Link>
             </div>
           </div>

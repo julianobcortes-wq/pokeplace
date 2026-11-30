@@ -31,7 +31,7 @@ export function ConditionGuide({
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <ShieldCheck className="h-5 w-5 text-primary" />
-              Guia oficial de condições e grading — PokePlace
+              Guia oficial de condições e grading — NextTCG
             </DialogTitle>
           </DialogHeader>
 

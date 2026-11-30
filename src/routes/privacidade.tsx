@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage, legalHead } from "@/components/LegalPage";
 
 export const Route = createFileRoute("/privacidade")({
-  head: () => legalHead("Privacidade", "Como o PokePlace trata seus dados pessoais, conforme a LGPD."),
+  head: () => legalHead("Privacidade", "Como o NextTCG trata seus dados pessoais, conforme a LGPD."),
   component: () => (
     <LegalPage title="Política de privacidade" intro="Tratamos seus dados conforme a Lei Geral de Proteção de Dados (LGPD)."
       sections={[

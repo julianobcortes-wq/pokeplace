@@ -344,7 +344,7 @@ export function SellerTrustPanel({
       toast.error(error.message);
       return;
     }
-    toast.success("Recurso enviado para a equipe PokePlace");
+    toast.success("Recurso enviado para a equipe NextTCG");
     setAppealReason("");
     setAppealOpen(false);
     qc.invalidateQueries({ queryKey: ["seller-strike-appeals", sellerId] });
@@ -375,7 +375,7 @@ export function SellerTrustPanel({
           </Button>
         )}
         {canAppeal && hasOpenAppeal && (
-          <p className="font-semibold text-foreground">Recurso em análise pela equipe PokePlace.</p>
+          <p className="font-semibold text-foreground">Recurso em análise pela equipe NextTCG.</p>
         )}
       </div>
     )}

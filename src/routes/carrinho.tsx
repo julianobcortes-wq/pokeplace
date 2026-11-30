@@ -511,7 +511,7 @@ function CartPage() {
 
           <div className="rounded-2xl bg-muted p-3 text-xs text-muted-foreground">
             <p className="flex items-center gap-1.5 font-semibold text-foreground">
-              <ShieldCheck className="h-4 w-4 text-success" /> Compra Garantida PokePlace
+              <ShieldCheck className="h-4 w-4 text-success" /> Compra Garantida NextTCG
             </p>
             <p className="mt-1">
               {payOpts === undefined

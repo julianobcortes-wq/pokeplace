@@ -21,9 +21,9 @@ export function LegalPage({ title, intro, sections, draft = true }: { title: str
 
 export const legalHead = (title: string, description: string) => ({
   meta: [
-    { title: `${title} | PokePlace` },
+    { title: `${title} | NextTCG` },
     { name: "description", content: description },
-    { property: "og:title", content: `${title} | PokePlace` },
+    { property: "og:title", content: `${title} | NextTCG` },
     { property: "og:description", content: description },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },

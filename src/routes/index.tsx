@@ -116,7 +116,7 @@ function Index() {
                 <p className="num mt-0.5 text-xl font-bold">{money(hero.last, hero.currency)}</p>
                 <Sparkline points={hero.points} className="mt-1 h-9 w-full" />
                 <p className="mt-1 text-[10px] text-muted-foreground">
-                  Últimos 90 dias · {hero.demo ? "ref. TCGdex" : "histórico PokePlace"}
+                  Últimos 90 dias · {hero.demo ? "ref. TCGdex" : "histórico NextTCG"}
                 </p>
               </Link>
             )}
