@@ -1,7 +1,7 @@
 # Estado de Execução Autônoma — PokePlace
 
-- **Timestamp (UTC)**: 2026-11-30T16:20:00Z
-- **Branch atual**: `cursor/bella-figurinha-store-e7e3` (produtos lacrados: anúncio público só com preço > 0; estoque sem preço fica em `sealed_stock`)
+- **Timestamp (UTC)**: 2026-11-30T17:16:00Z
+- **Branch atual**: `cursor/sealed-pokedex-images-e7e3` (foto de lacrado copiada do Pokédex da Liga Pokémon; anúncio sem upload de foto)
 - **Branch anterior**: `main` (PR #9 `cursor/complete-marketplace-3347` verificado no CI e mesclado)
 - **Status geral**: **CONCLUÍDO (Fases 0 a 7 + Auditoria Independente Final + Merge em `main`)** — restam exclusivamente ações externas do proprietário.
 - **Último marco concluído**: CI / verify verde no PR #9, merge em `main` e preview tunnel mantido ativo em `main`.

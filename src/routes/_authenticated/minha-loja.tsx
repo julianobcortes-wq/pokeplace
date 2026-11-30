@@ -26,6 +26,8 @@ import { photoSlotLabel, validateGrading } from "@/lib/marketplace/grading";
 import { shippingSlaStatus } from "@/lib/marketplace/rules";
 import { getCarrierTrackingUrl, SHIPPING_CARRIERS } from "@/lib/marketplace/shipping";
 import { notifyOrderShipped } from "@/lib/payments/functions";
+import { isSealedProduct } from "@/lib/marketplace/sealed";
+import { attachSealedImage } from "@/lib/marketplace/pokedex.functions";
 
 export const Route = createFileRoute("/_authenticated/minha-loja")({
   head: () => ({
@@ -407,25 +409,36 @@ function NewListing({ sellerId, onDone }: { sellerId: string; onDone: () => void
       toast.error("Informe o preço");
       return;
     }
-    const grading = validateGrading(f.graded, f.grade_company, f.grade);
+    const sealed = isSealedProduct({ supertype: card.supertype, setId: card.set_id });
+    const grading = sealed ? { ok: true as const, company: null, grade: null } : validateGrading(f.graded, f.grade_company, f.grade);
     if (!grading.ok) {
       toast.error(grading.error);
       return;
     }
     setBusy(true);
+    if (sealed && !card.image_small) {
+      try {
+        const attached = await attachSealedImage({ data: { cardId: card.id } });
+        card.image_small = attached.image;
+      } catch (err) {
+        setBusy(false);
+        toast.error(err instanceof Error ? err.message : "Não foi possível buscar a foto no Pokédex");
+        return;
+      }
+    }
     const { error } = await supabase.from("listings").insert({
       seller_id: sellerId,
       card_id: card.id,
-      condition: f.condition,
+      condition: sealed ? "M" : f.condition,
       language: f.language,
-      finish: f.finish,
-      graded: f.graded,
+      finish: sealed ? "normal" : f.finish,
+      graded: sealed ? false : f.graded,
       grade_company: grading.company,
       grade: grading.grade,
       price: Number(f.price.replace(",", ".")),
       quantity: parseInt(f.quantity, 10),
       notes: f.notes || null,
-      photo_paths: photos,
+      photo_paths: sealed ? [] : photos,
     });
     setBusy(false);
     if (error) {
@@ -476,6 +489,7 @@ function NewListing({ sellerId, onDone }: { sellerId: string; onDone: () => void
                 trocar
               </Button>
             </p>
+            {isSealedProduct({ supertype: card.supertype, setId: card.set_id }) ? null : (
             <label className="text-sm">
               <span className="flex items-center justify-between gap-2">
                 Condição
@@ -489,6 +503,7 @@ function NewListing({ sellerId, onDone }: { sellerId: string; onDone: () => void
                 ))}
               </select>
             </label>
+            )}
             <label className="text-sm">
               Idioma
               <select className={i} value={f.language} onChange={(e) => setF({ ...f, language: e.target.value })}>
@@ -499,6 +514,7 @@ function NewListing({ sellerId, onDone }: { sellerId: string; onDone: () => void
                 ))}
               </select>
             </label>
+            {isSealedProduct({ supertype: card.supertype, setId: card.set_id }) ? null : (
             <label className="text-sm">
               Acabamento
               <select className={i} value={f.finish} onChange={(e) => setF({ ...f, finish: e.target.value })}>
@@ -509,11 +525,14 @@ function NewListing({ sellerId, onDone }: { sellerId: string; onDone: () => void
                 ))}
               </select>
             </label>
+            )}
+            {isSealedProduct({ supertype: card.supertype, setId: card.set_id }) ? null : (
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={f.graded} onChange={(e) => setF({ ...f, graded: e.target.checked })} />
               Carta graduada
             </label>
-            {f.graded && (
+            )}
+            {!isSealedProduct({ supertype: card.supertype, setId: card.set_id }) && f.graded && (
               <>
                 <label className="text-sm">
                   Empresa
@@ -549,6 +568,11 @@ function NewListing({ sellerId, onDone }: { sellerId: string; onDone: () => void
               Observações
               <input className={i} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} />
             </label>
+            {isSealedProduct({ supertype: card.supertype, setId: card.set_id }) ? (
+              <p className="text-xs text-muted-foreground md:col-span-3">
+                Foto oficial do Pokédex da Liga Pokémon. O produto lacrado não aceita foto enviada pela loja.
+              </p>
+            ) : (
             <div className="space-y-1.5 md:col-span-3">
               <p className="text-xs font-medium text-muted-foreground">
                 Fotos reais da unidade (recomendado: frente e verso sob boa luz)
@@ -577,6 +601,7 @@ function NewListing({ sellerId, onDone }: { sellerId: string; onDone: () => void
                 )}
               </div>
             </div>
+            )}
             <Button disabled={busy} className="rounded-full md:col-span-3">
               {busy ? "Publicando…" : "Publicar anúncio"}
             </Button>

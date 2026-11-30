@@ -328,7 +328,7 @@ function CardPage() {
                   <div>
                     <SellerLine s={o} />
                     {o.notes && <p className="mt-2 break-words text-xs text-muted-foreground">{o.notes}</p>}
-                    <ListingPhotos paths={photos.find((p) => p.id === o.listing_id)?.photo_paths ?? []} store={o.store_name} />
+                    {sealed ? null : <ListingPhotos paths={photos.find((p) => p.id === o.listing_id)?.photo_paths ?? []} store={o.store_name} />}
                     <div className="mt-1">
                       <ReportButton type="listing" id={o.listing_id} />
                     </div>

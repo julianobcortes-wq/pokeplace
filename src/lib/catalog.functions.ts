@@ -145,7 +145,7 @@ export const searchCards = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     const seeded = () => localSearch(data);
     if (!dbConfigured()) return seeded();
-    let qb = publicDb().from("cards").select("id,name,number,rarity,image_small,set_id,card_sets(name)").limit(data.limit ?? 60);
+    let qb = publicDb().from("cards").select("id,name,number,rarity,image_small,set_id,supertype,card_sets(name)").limit(data.limit ?? 60);
     const raw = (data.q ?? "").trim();
     if (raw) {
       // supports "charizard 4/102", "charizard 4", "sv3pt5-199"

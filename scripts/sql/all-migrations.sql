@@ -2766,6 +2766,60 @@ REVOKE ALL ON TABLE public.sealed_stock FROM PUBLIC, anon, authenticated;
 GRANT ALL ON TABLE public.sealed_stock TO service_role;
 ALTER TABLE public.sealed_stock ENABLE ROW LEVEL SECURITY;
 
+-- =====================================================================
+-- 0020_sealed_pokedex_images.sql
+-- Sealed product photos are copies we serve, matched from the Liga Pokédex.
+-- Sellers do not upload a photo for these products.
+-- =====================================================================
+
+INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+VALUES ('catalog-images', 'catalog-images', true, 5242880, ARRAY['image/jpeg', 'image/png', 'image/webp'])
+ON CONFLICT (id) DO UPDATE SET public = EXCLUDED.public;
+
+DROP POLICY IF EXISTS catalog_images_read ON storage.objects;
+CREATE POLICY catalog_images_read ON storage.objects FOR SELECT TO anon, authenticated
+USING (bucket_id = 'catalog-images');
+
+UPDATE public.cards AS c
+SET image_small = v.url, image_large = v.url
+FROM (VALUES
+  ('lacrado-33104', 'https://nextcg.com.br/stores/sealed/33104.jpg'),
+  ('lacrado-35868', 'https://nextcg.com.br/stores/sealed/35868.jpg'),
+  ('lacrado-36814', 'https://nextcg.com.br/stores/sealed/36814.jpg'),
+  ('lacrado-36859', 'https://nextcg.com.br/stores/sealed/36859.jpg'),
+  ('lacrado-36883', 'https://nextcg.com.br/stores/sealed/36883.jpg'),
+  ('lacrado-36889', 'https://nextcg.com.br/stores/sealed/36889.jpg'),
+  ('lacrado-36892', 'https://nextcg.com.br/stores/sealed/36892.jpg'),
+  ('lacrado-36896', 'https://nextcg.com.br/stores/sealed/36896.jpg'),
+  ('lacrado-36919', 'https://nextcg.com.br/stores/sealed/36919.jpg'),
+  ('lacrado-36925', 'https://nextcg.com.br/stores/sealed/36925.jpg'),
+  ('lacrado-36932', 'https://nextcg.com.br/stores/sealed/36932.jpg'),
+  ('lacrado-36984', 'https://nextcg.com.br/stores/sealed/36984.jpg'),
+  ('lacrado-36986', 'https://nextcg.com.br/stores/sealed/36986.jpg'),
+  ('lacrado-36989', 'https://nextcg.com.br/stores/sealed/36989.jpg'),
+  ('lacrado-36999', 'https://nextcg.com.br/stores/sealed/36999.jpg'),
+  ('lacrado-37076', 'https://nextcg.com.br/stores/sealed/37076.jpg'),
+  ('lacrado-37078', 'https://nextcg.com.br/stores/sealed/37078.jpg'),
+  ('lacrado-37080', 'https://nextcg.com.br/stores/sealed/37080.jpg'),
+  ('lacrado-37126', 'https://nextcg.com.br/stores/sealed/37126.jpg'),
+  ('lacrado-37132', 'https://nextcg.com.br/stores/sealed/37132.jpg'),
+  ('lacrado-37139', 'https://nextcg.com.br/stores/sealed/37139.jpg'),
+  ('lacrado-37142', 'https://nextcg.com.br/stores/sealed/37142.jpg'),
+  ('lacrado-37144', 'https://nextcg.com.br/stores/sealed/37144.jpg'),
+  ('lacrado-37147', 'https://nextcg.com.br/stores/sealed/37147.jpg'),
+  ('lacrado-37168', 'https://nextcg.com.br/stores/sealed/37168.jpg'),
+  ('lacrado-37247', 'https://nextcg.com.br/stores/sealed/37247.jpg'),
+  ('lacrado-37268', 'https://nextcg.com.br/stores/sealed/37268.jpg'),
+  ('lacrado-37377', 'https://nextcg.com.br/stores/sealed/37377.png'),
+  ('lacrado-booster-30anos', 'https://nextcg.com.br/stores/sealed/booster-30anos.jpg'),
+  ('lacrado-pkm125', 'https://nextcg.com.br/stores/sealed/pkm125.jpg'),
+  ('lacrado-pkm131', 'https://nextcg.com.br/stores/sealed/pkm131.jpg'),
+  ('lacrado-pkm138', 'https://nextcg.com.br/stores/sealed/pkm138.jpg'),
+  ('lacrado-pkm149', 'https://nextcg.com.br/stores/sealed/pkm149.jpg'),
+  ('lacrado-pkm151', 'https://nextcg.com.br/stores/sealed/pkm151.jpg')
+) AS v(id, url)
+WHERE c.id = v.id AND c.set_id = 'lacrados';
+
 
 
 
