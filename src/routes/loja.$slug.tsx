@@ -7,6 +7,7 @@ import { Slab, useTrends } from "@/components/CardGrid";
 import { MedalBadge, ReputationMeter, Stars, StoreAvatar, VerifiedPill, SellerTrustPanel } from "@/components/market";
 import { getStore } from "@/lib/catalog.functions";
 import { BRAND, money } from "@/lib/format";
+import { isSealedProduct, listingSubtitle } from "@/lib/marketplace/sealed";
 import { formatResponseTime, type ThermometerLevel } from "@/lib/marketplace/rules";
 
 export const Route = createFileRoute("/loja/$slug")({
@@ -17,8 +18,8 @@ export const Route = createFileRoute("/loja/$slug")({
   },
   head: ({ loaderData: d }) => ({
     meta: [
-      { title: d ? `${d.store.store_name} — loja de cartas Pokémon | ${BRAND.name}` : `Loja | ${BRAND.name}` },
-      { name: "description", content: d ? `${d.store.store_name} (${d.store.city}/${d.store.state}): cartas à venda, avaliações de compradores e reputação.` : "Loja verificada" },
+      { title: d ? `${d.store.store_name} — loja | ${BRAND.name}` : `Loja | ${BRAND.name}` },
+      { name: "description", content: d ? `${d.store.store_name} (${d.store.city}/${d.store.state}): anúncios à venda, avaliações de compradores e reputação.` : "Loja verificada" },
       { property: "og:title", content: d ? `${d.store.store_name} | ${BRAND.name}` : BRAND.name },
       { property: "og:description", content: "Loja verificada com reputação pública e avaliações reais." },
       { property: "og:type", content: "profile" },
@@ -48,7 +49,13 @@ function StorePage() {
         <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-holo opacity-20 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-10">
           <div className="flex flex-wrap items-end gap-5">
-            <StoreAvatar name={store.store_name} logo={store.logo_url} size="h-24 w-24 text-2xl ring-4 ring-ink-foreground/10" />
+            {store.logo_url ? (
+              <div className="grid h-24 min-w-24 place-items-center rounded-2xl bg-black px-3 ring-4 ring-ink-foreground/10">
+                <MarketplaceImage src={store.logo_url} alt={store.store_name} className="h-16 w-auto max-w-[240px] object-contain" />
+              </div>
+            ) : (
+              <StoreAvatar name={store.store_name} logo={store.logo_url} size="h-24 w-24 text-2xl ring-4 ring-ink-foreground/10" />
+            )}
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <VerifiedPill />
@@ -77,7 +84,7 @@ function StorePage() {
       <main className="mx-auto max-w-7xl px-4">
         <SellerTrustPanel sellerId={store.id} approved />
         <div className="sticky top-[60px] z-20 -mx-4 flex gap-1 border-b border-border bg-background/90 px-4 py-2 backdrop-blur">
-          {([["cartas", `Cartas (${listings.length})`], ["avaliacoes", `Avaliações (${nReviews})`], ["sobre", "Sobre e políticas"]] as const).map(([k, l]) => (
+          {([["cartas", `Produtos (${listings.length})`], ["avaliacoes", `Avaliações (${nReviews})`], ["sobre", "Sobre e políticas"]] as const).map(([k, l]) => (
             <button key={k} onClick={() => setTab(k)} className={`rounded-full px-4 py-2 text-sm font-semibold transition ${tab === k ? "bg-ink text-ink-foreground" : "text-muted-foreground hover:text-foreground"}`}>{l}</button>
           ))}
         </div>
@@ -85,12 +92,15 @@ function StorePage() {
         {tab === "cartas" && (
           <section className="pt-6">
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar nesta loja" aria-label="Buscar nesta loja" className="w-full max-w-sm rounded-full border border-input bg-card px-4 py-2.5 text-sm" />
-            {shown.length === 0 ? <p className="dots mt-6 rounded-3xl border border-dashed border-border p-10 text-center text-muted-foreground">Nenhuma carta à venda{q ? " com esse nome" : " no momento"}.</p> : (
+            {shown.length === 0 ? <p className="dots mt-6 rounded-3xl border border-dashed border-border p-10 text-center text-muted-foreground">Nenhum produto à venda{q ? " com esse nome" : " no momento"}.</p> : (
               <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6">
-                {shown.map((l) => (
-                  <Slab key={l.id} to={{ cardId: l.card_id }} image={l.cards?.image_small ?? null} title={l.cards?.name ?? ""} sub={`${l.cards?.card_sets?.name ?? ""} · ${l.condition}`}
+                {shown.map((l) => {
+                  const sealed = isSealedProduct({ supertype: l.cards?.supertype, setId: l.cards?.card_sets?.id });
+                  return (
+                  <Slab key={l.id} to={{ cardId: l.card_id }} image={l.cards?.image_small ?? null} title={l.cards?.name ?? ""} sub={listingSubtitle({ sealed, setName: l.cards?.card_sets?.name, condition: l.condition, quantity: l.quantity })}
                     trend={trends[l.card_id]} priceLabel={<p className="num text-base font-bold">{money(Number(l.price), l.currency)}</p>} />
-                ))}
+                  );
+                })}
               </div>
             )}
           </section>

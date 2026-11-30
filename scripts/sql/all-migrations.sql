@@ -2740,6 +2740,32 @@ END $$;
 REVOKE ALL ON FUNCTION public.evaluate_price_alerts() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.evaluate_price_alerts() TO service_role;
 
+-- =====================================================================
+-- 0019_sealed_products.sql
+-- Sealed products (booster, blister, box, tin) a store can stock.
+-- A public offer still uses cards + listings and requires price > 0.
+-- Stock without a published price stays in sealed_stock (service_role only).
+-- =====================================================================
+
+INSERT INTO public.card_sets (id, name, series, source)
+VALUES ('lacrados', 'Produtos lacrados', 'Lacrados', 'seller')
+ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, series = EXCLUDED.series;
+
+CREATE TABLE IF NOT EXISTS public.sealed_stock (
+  seller_id uuid NOT NULL REFERENCES public.sellers(id) ON DELETE CASCADE,
+  sku text NOT NULL CHECK (length(trim(sku)) BETWEEN 1 AND 40),
+  name text NOT NULL CHECK (length(trim(name)) BETWEEN 1 AND 200),
+  quantity int NOT NULL CHECK (quantity >= 0),
+  language text NOT NULL DEFAULT 'pt' CHECK (language IN ('pt','en','ja','es','fr','de','it','ko','zh')),
+  price numeric(12,2) CHECK (price IS NULL OR price > 0),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (seller_id, sku)
+);
+
+REVOKE ALL ON TABLE public.sealed_stock FROM PUBLIC, anon, authenticated;
+GRANT ALL ON TABLE public.sealed_stock TO service_role;
+ALTER TABLE public.sealed_stock ENABLE ROW LEVEL SECURITY;
+
 
 
 

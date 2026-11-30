@@ -82,4 +82,4 @@ Plano mestre vivo para fechamento completo e comercial do marketplace **PokePlac
 4. **Cron agendado na Cloudflare**: Configurar um Cron Trigger ou GitHub Actions agendado chamando `/api/cron/sync-prices` e `/api/cron/orders-maintenance` com header `x-cron-secret`.
 
 ## Próxima Tarefa Imediata
-Nenhuma pendência técnica autônoma restante (PR #9 validado no CI e mesclado em `main`). Aguardando exclusivamente ações externas do proprietário: aplicação de `scripts/sql/all-migrations.sql` no Supabase, conexão Cloudflare Workers + segredos de produção e configuração do webhook Mercado Pago + crons agendados.
+Loja Bella Figurinha: produtos lacrados entram no catálogo público somente com preço publicado maior que zero (`0019_sealed_products.sql`, `src/lib/marketplace/sealed.ts`). SKUs sem preço no site da loja permanecem em `sealed_stock` (service_role) e fora do catálogo.

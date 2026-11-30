@@ -493,12 +493,14 @@ export function getDemoLatestListings() {
       price: pick.price,
       currency: pick.currency,
       condition: pick.condition,
+      quantity: pick.quantity,
       card_id: card.id,
       cards: {
         name: card.name,
         number: card.number,
         image_small: card.image_small,
-        card_sets: { name: card.card_sets.name },
+        supertype: card.supertype,
+        card_sets: { id: card.set_id, name: card.card_sets.name },
       },
     };
   });
@@ -550,7 +552,8 @@ export function getDemoStoreBySlug(slug: string) {
           number: c.number,
           rarity: c.rarity,
           image_small: c.image_small,
-          card_sets: { name: c.card_sets.name },
+          supertype: c.supertype,
+          card_sets: { id: c.set_id, name: c.card_sets.name },
         },
       };
     });

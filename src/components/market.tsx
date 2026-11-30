@@ -218,7 +218,7 @@ export function ReputationMeter({ level, thermometer }: { level: string; thermom
 
 export function StoreAvatar({ name, logo, size = "h-10 w-10" }: { name: string; logo?: string | null | undefined; size?: string }) {
   return logo
-    ? <MarketplaceImage src={logo} alt="" className={`${size} shrink-0 rounded-xl object-cover`} />
+    ? <MarketplaceImage src={logo} alt={name} className={`${size} shrink-0 rounded-xl bg-black object-contain p-1`} />
     : <span className={`${size} grid shrink-0 place-items-center rounded-xl bg-ink-glow font-display text-sm font-extrabold text-ink-foreground`}>{name.slice(0, 2).toUpperCase()}</span>;
 }
 

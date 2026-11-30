@@ -5,6 +5,7 @@ import { DemoBadge, Slab, useTrends } from "@/components/CardGrid";
 import { Change, HoloCard, SellerLine, SetLogo, Sparkline } from "@/components/market";
 import { getTrends, latestListings, listSets, listStores, marketStats, trendingCards } from "@/lib/catalog.functions";
 import { BRAND, money } from "@/lib/format";
+import { isSealedProduct, listingSubtitle } from "@/lib/marketplace/sealed";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
@@ -228,7 +229,12 @@ function Index() {
                 to={{ cardId: l.card_id }}
                 image={l.cards?.image_small ?? null}
                 title={l.cards?.name ?? ""}
-                sub={`${l.cards?.card_sets?.name ?? ""} · ${l.condition}`}
+                sub={listingSubtitle({
+                  sealed: isSealedProduct({ supertype: l.cards?.supertype, setId: l.cards?.card_sets?.id }),
+                  setName: l.cards?.card_sets?.name,
+                  condition: l.condition,
+                  quantity: l.quantity,
+                })}
                 trend={trends[l.card_id]}
                 priceLabel={<p className="num text-base font-bold">{money(Number(l.price), l.currency)}</p>}
               />
@@ -245,7 +251,7 @@ function Index() {
             <article key={s.id} className="rounded-2xl border border-border bg-card p-4 shadow-slab transition hover:-translate-y-0.5">
               <SellerLine s={s} />
               <p className="mt-3 text-xs text-muted-foreground">
-                <b className="num text-foreground">{Number(s.active_listings)}</b> cartas à venda
+                <b className="num text-foreground">{Number(s.active_listings)}</b> anúncios à venda
               </p>
             </article>
           ))}

@@ -25,12 +25,17 @@ import { useCart } from "@/lib/cart";
 import { useAuth } from "@/hooks/useAuth";
 import { BRAND, CONDITIONS, LANGUAGES, FINISHES, money } from "@/lib/format";
 import { CONDITION_PRICE_FACTORS } from "@/lib/marketplace/grading";
+import { isSealedProduct } from "@/lib/marketplace/sealed";
 
 export const Route = createFileRoute("/carta/$cardId")({
   loader: async ({ params }) => {
     const card = await getCard({ data: { id: params.cardId } });
     if (!card) throw notFound();
-    const [quote, fx] = await Promise.all([getCardQuote({ data: { id: params.cardId } }), getFxRatesFn()]);
+    const sealed = isSealedProduct({ supertype: card.supertype, setId: card.set_id });
+    const [quote, fx] = await Promise.all([
+      sealed ? Promise.resolve(undefined) : getCardQuote({ data: { id: params.cardId } }),
+      getFxRatesFn(),
+    ]);
     return { card, quote, fx };
   },
   head: ({ loaderData }) => {
@@ -55,6 +60,7 @@ export const Route = createFileRoute("/carta/$cardId")({
 
 function CardPage() {
   const { card, quote, fx } = Route.useLoaderData();
+  const sealed = isSealedProduct({ supertype: card.supertype, setId: card.set_id });
   const cart = useCart();
   const { roles } = useAuth();
   const nav = useNavigate();
@@ -147,7 +153,7 @@ function CardPage() {
             </p>
             <h1 className="mt-2 break-words text-4xl font-extrabold md:text-6xl">{card.name}</h1>
             <div className="mt-3 flex flex-wrap gap-2 text-xs">
-              {[card.card_sets?.name, `#${card.number}/${card.card_sets?.total ?? "?"}`, card.rarity, ...(card.types ?? [])]
+              {[card.card_sets?.name, sealed ? `Código ${card.number}` : `#${card.number}/${card.card_sets?.total ?? "?"}`, card.rarity, ...(card.types ?? [])]
                 .filter(Boolean)
                 .map((t) => (
                   <span key={t} className="num rounded-full border border-ink-foreground/15 px-3 py-1">
@@ -174,15 +180,15 @@ function CardPage() {
                     <>
                       <p className="num mt-1 text-4xl font-bold">{money(Number(best.price), best.currency)}</p>
                       <p className="mt-1 text-xs opacity-70">
-                        {CONDITIONS[best.condition]} · {LANGUAGES[best.language] ?? best.language} · {best.store_name}
+                        {sealed ? "Lacrado" : CONDITIONS[best.condition]} · {LANGUAGES[best.language] ?? best.language} · {best.store_name}
                       </p>
                     </>
                   ) : (
                     <>
                       <p className="mt-1.5 text-lg font-semibold">
-                        {supabaseReady && isLoading ? "Buscando ofertas…" : "Nenhuma loja vende esta carta agora"}
+                        {supabaseReady && isLoading ? "Buscando ofertas…" : sealed ? "Nenhuma loja vende este produto agora" : "Nenhuma loja vende esta carta agora"}
                       </p>
-                      <p className="mt-1 text-xs opacity-65">Tem esta carta no seu estoque? Seja a primeira loja a anunciar.</p>
+                      <p className="mt-1 text-xs opacity-65">{sealed ? "Tem este produto no estoque? Seja a primeira loja a anunciar." : "Tem esta carta no seu estoque? Seja a primeira loja a anunciar."}</p>
                       {refSpotBrl && (
                         <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
                           <span className="inline-flex items-center gap-1.5 rounded-full border border-ink-foreground/15 bg-ink/40 px-3 py-1">
@@ -218,7 +224,7 @@ function CardPage() {
                       to={sellLink}
                       className="inline-flex items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
                     >
-                      Vender esta carta <ArrowUpRight className="h-4 w-4" />
+                      {sealed ? "Vender este produto" : "Vender esta carta"} <ArrowUpRight className="h-4 w-4" />
                     </Link>
                   </div>
                 )}
@@ -256,7 +262,8 @@ function CardPage() {
               </h2>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <ConditionGuide />
+              {sealed ? null : <ConditionGuide />}
+              {sealed ? null : (
               <select
                 value={cond}
                 onChange={(e) => setCond(e.target.value)}
@@ -270,6 +277,7 @@ function CardPage() {
                   </option>
                 ))}
               </select>
+              )}
               <select
                 value={lang}
                 onChange={(e) => setLang(e.target.value)}
@@ -293,7 +301,7 @@ function CardPage() {
               <p className="mt-1 text-sm text-muted-foreground">
                 {cond || lang
                   ? "Limpe os filtros para ver todas as condições e idiomas disponíveis."
-                  : "Salve esta carta na sua lista de desejos ou anuncie se você tiver uma cópia."}
+                  : sealed ? "Anuncie se você tiver este produto em estoque." : "Salve esta carta na sua lista de desejos ou anuncie se você tiver uma cópia."}
               </p>
               {(cond || lang) && (
                 <Button
@@ -326,9 +334,9 @@ function CardPage() {
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-1.5 text-xs">
-                    <span className="rounded-full bg-muted px-2.5 py-0.5 font-semibold">{o.condition}</span>
+                    <span className="rounded-full bg-muted px-2.5 py-0.5 font-semibold">{sealed ? "Lacrado" : o.condition}</span>
                     <span className="rounded-full bg-muted px-2.5 py-0.5">{LANGUAGES[o.language] ?? o.language}</span>
-                    <span className="rounded-full bg-muted px-2.5 py-0.5">{FINISHES[o.finish] ?? o.finish}</span>
+                    {sealed ? null : <span className="rounded-full bg-muted px-2.5 py-0.5">{FINISHES[o.finish] ?? o.finish}</span>}
                     {o.graded && (
                       <span className="rounded-full bg-ink px-2.5 py-0.5 text-ink-foreground">
                         {o.grade_company} {o.grade}

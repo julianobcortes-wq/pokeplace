@@ -175,7 +175,7 @@ export const latestListings = createServerFn({ method: "GET" }).handler(async ()
   try {
     const { data, error } = await publicDb()
       .from("listings")
-      .select("id,price,currency,condition,card_id,cards(name,number,image_small,card_sets(name))")
+      .select("id,price,currency,condition,quantity,card_id,cards(name,number,image_small,supertype,card_sets(id,name))")
       .eq("status", "active")
       .gt("quantity", 0)
       .order("created_at", { ascending: false })
@@ -350,7 +350,7 @@ export const getStore = createServerFn({ method: "GET" })
           .catch(() => ({ data: null, error: null })),
         db
           .from("listings")
-          .select("id,price,currency,condition,language,finish,quantity,card_id,cards(name,number,rarity,image_small,card_sets(name))")
+          .select("id,price,currency,condition,language,finish,quantity,card_id,cards(name,number,rarity,image_small,supertype,card_sets(id,name))")
           .eq("seller_id", store.id)
           .eq("status", "active")
           .gt("quantity", 0)
