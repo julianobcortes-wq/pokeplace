@@ -22,7 +22,7 @@ export async function sendTransactionalEmail(
   const from =
     process.env["RESEND_FROM"]?.trim() ||
     process.env["EMAIL_FROM"]?.trim() ||
-    "PokePlace <noreply@pokeplace.local>";
+    "NextTCG <noreply@pokeplace.local>";
   if (!key) {
     console.info("[email:stub]", payload.subject, "→", payload.to);
     return { sent: false, reason: "RESEND_API_KEY ausente" };
@@ -61,7 +61,7 @@ export function buildOrderPaidEmail(input: {
   const shortId = input.orderId.slice(0, 8);
   return {
     to: input.to,
-    subject: `Pagamento confirmado — Pedido PokePlace #${shortId}`,
+    subject: `Pagamento confirmado — Pedido NextTCG #${shortId}`,
     text: `Seu pagamento de ${brl(input.totalBrl)} via Mercado Pago foi confirmado. A loja já foi avisada para embalar e postar suas cartas dentro do prazo de envio.`,
   };
 }
@@ -76,7 +76,7 @@ export function buildOrderShippedEmail(input: {
   const trackUrl = getCarrierTrackingUrl(input.carrier, input.trackingCode);
   return {
     to: input.to,
-    subject: `Seu pedido #${shortId} foi enviado — PokePlace`,
+    subject: `Seu pedido #${shortId} foi enviado — NextTCG`,
     text: [
       `Boas notícias! Seu pedido #${shortId} foi postado pela loja.`,
       `Transportadora: ${input.carrier || "Correios"}`,
@@ -93,7 +93,7 @@ export function buildDeliveryWarningEmail(input: { to: string; orderId: string }
   const shortId = input.orderId.slice(0, 8);
   return {
     to: input.to,
-    subject: `Confirme o recebimento do pedido #${shortId} — PokePlace`,
+    subject: `Confirme o recebimento do pedido #${shortId} — NextTCG`,
     text: `Seu pedido #${shortId} foi enviado há mais de 5 dias. Se já recebeu e está tudo certo, confirme o recebimento. Caso tenha algum problema, abra uma disputa antes da confirmação automática em 48 horas.`,
   };
 }
@@ -122,7 +122,7 @@ export function buildPriceAlertEmail(input: {
   const verb = input.direction === "below" ? "caiu para" : "subiu para";
   return {
     to: input.to,
-    subject: `Alerta de preço: ${input.cardName} (${brl(input.currentBrl)}) — PokePlace`,
+    subject: `Alerta de preço: ${input.cardName} (${brl(input.currentBrl)}) — NextTCG`,
     text: [
       `Seu alerta para ${input.cardName} foi disparado!`,
       `O preço atual ${verb} ${brl(input.currentBrl)} (seu gatilho: ${brl(input.thresholdBrl)}).`,

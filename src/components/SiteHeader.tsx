@@ -17,7 +17,7 @@ type Hit = Awaited<ReturnType<typeof searchCards>>[number];
 export function Logo({ imgClass = "h-10" }: { imgClass?: string }) {
   return (
     <Link to="/" className="flex shrink-0 items-center" aria-label={BRAND.name}>
-      <img src={logoCard} alt={BRAND.name} width={944} height={399} className={`${imgClass} w-auto`} />
+      <img src={logoCard} alt={BRAND.name} width={720} height={240} className={`${imgClass} w-auto`} />
     </Link>
   );
 }
@@ -90,7 +90,7 @@ export function SiteHeader() {
         </div>
       )}
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-2 lg:gap-6">
-        <Logo imgClass="h-11 lg:h-12" />
+        <Logo imgClass="h-12 lg:h-14" />
         <nav className="hidden items-center gap-1 text-sm lg:flex">
           <Link to="/" className={nav} activeOptions={{ exact: true }}>Marketplace</Link>
           <Link to="/colecoes" className={nav}>Coleções</Link>

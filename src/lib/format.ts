@@ -1,4 +1,4 @@
-export const BRAND = { name: "PokePlace", tagline: "Marketplace e inteligência de preços Pokémon TCG" };
+export const BRAND = { name: "NextTCG", tagline: "Marketplace e inteligência de preços Pokémon TCG" };
 
 export const money = (v: number, currency = "BRL") =>
   Number(v).toLocaleString("pt-BR", { style: "currency", currency });

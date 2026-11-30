@@ -62,7 +62,7 @@ export const Route = createFileRoute("/ranking")({
       {
         name: "description",
         content:
-          "Ranking oficial PokePlace com Termômetro de Reputação estilo Mercado Livre, medalhas PokeLíder, colecionadores verificados e maiores altas do mercado Pokémon TCG em R$.",
+          "Ranking oficial NextTCG com Termômetro de Reputação estilo Mercado Livre, medalhas PokeLíder, colecionadores verificados e maiores altas do mercado Pokémon TCG em R$.",
       },
       { property: "og:title", content: `Ranking oficial | ${BRAND.name}` },
       {
@@ -106,7 +106,7 @@ function RankingPage() {
             <Trophy className="h-3.5 w-3.5" /> Reputação & Transparência
           </p>
           <h1 className="mt-2 max-w-3xl font-display text-3xl font-extrabold tracking-tight md:text-5xl">
-            Ranking PokePlace
+            Ranking NextTCG
           </h1>
           <p className="mt-3 max-w-2xl text-sm opacity-75 md:text-base">
             Classificação auditável calculada diretamente sobre vendas reais: Termômetro de 5 cores, medalhas PokeLíder,
@@ -232,7 +232,7 @@ function RankingPage() {
                   {uf ? `Nenhuma loja aprovada em ${uf} ainda` : "O ranking está pronto para as primeiras lojas aprovadas"}
                 </h3>
                 <p className="mx-auto mt-1.5 max-w-lg text-sm text-muted-foreground">
-                  O PokePlace nunca exibe lojas fictícias. Assim que as primeiras lojas forem aprovadas na curadoria e
+                  O NextTCG nunca exibe lojas fictícias. Assim que as primeiras lojas forem aprovadas na curadoria e
                   concluírem vendas reais, elas aparecerão automaticamente aqui com Termômetro e medalhas PokeLíder.
                 </p>
                 <div className="mt-5 flex flex-wrap justify-center gap-2.5">
@@ -438,7 +438,7 @@ function RankingPage() {
             <div>
               <h2 className="font-display text-xl font-bold">Mercado de Cartas Pokémon TCG (R$)</h2>
               <p className="text-xs text-muted-foreground">
-                Acompanhe as maiores altas, quedas e cartas mais valiosas do catálogo PokePlace com referência em Real brasileiro.
+                Acompanhe as maiores altas, quedas e cartas mais valiosas do catálogo NextTCG com referência em Real brasileiro.
               </p>
             </div>
 

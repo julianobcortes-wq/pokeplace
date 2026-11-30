@@ -222,7 +222,7 @@ export const DEMO_STORES: DemoStore[] = [
     cover_url: null,
     bio: "Loja demonstrativa com acervo variado de cartas avulsas em português e inglês, ideal para completar coleções.",
     shipping_policy: "Envio econômico ou expresso para todo o Brasil em até 48h úteis.",
-    return_policy: "Seguimos integralmente a política de Compra Garantida PokePlace.",
+    return_policy: "Seguimos integralmente a política de Compra Garantida NextTCG.",
     created_at: "2025-11-05T13:00:00Z",
     rating: 4.7,
     reviews: 31,

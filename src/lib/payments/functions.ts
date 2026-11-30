@@ -94,7 +94,7 @@ export const startMercadoPagoCheckout = createServerFn({ method: "POST" })
     const amount = Number(order["subtotal"]) + Number(order["shipping_total"] ?? 0);
     const pref = await createCheckoutPreference({
       orderId,
-      title: `Pedido PokePlace #${orderId.slice(0, 8)}`,
+      title: `Pedido NextTCG #${orderId.slice(0, 8)}`,
       amount,
       commissionAmount: Number(order["commission_total"] ?? 0),
       sellerAmount: Number(order["seller_total"] ?? amount),

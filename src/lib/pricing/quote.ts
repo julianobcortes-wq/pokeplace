@@ -215,7 +215,7 @@ export function parseTcgdexCardPricing(
       windows,
       tcgplayer: tcg,
       cardmarket: cm,
-      note: "Cotação pública via TCGdex (TCGplayer + Cardmarket). Referência internacional — não é venda liquidada no PokePlace.",
+      note: "Cotação pública via TCGdex (TCGplayer + Cardmarket). Referência internacional — não é venda liquidada no NextTCG.",
     };
   }
 
@@ -235,7 +235,7 @@ export function parseTcgdexCardPricing(
         windows,
         tcgplayer: null,
         cardmarket: cm,
-        note: "Cotação pública via TCGdex (Cardmarket EUR). Referência internacional — não é venda liquidada no PokePlace.",
+        note: "Cotação pública via TCGdex (Cardmarket EUR). Referência internacional — não é venda liquidada no NextTCG.",
       };
     }
   }

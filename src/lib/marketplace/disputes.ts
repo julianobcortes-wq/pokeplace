@@ -23,7 +23,7 @@ export function disputeDeadlineStatus(
     return {
       overdue: true,
       urgent: true,
-      label: "Prazo da loja vencido — você pode acionar mediação PokePlace",
+      label: "Prazo da loja vencido — você pode acionar mediação NextTCG",
     };
   }
   if (diffHours <= 12) {

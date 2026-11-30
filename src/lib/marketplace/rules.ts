@@ -1,5 +1,5 @@
 /**
- * Pure Mercado Livre-style marketplace rules engine for PokePlace.
+ * Pure Mercado Livre-style marketplace rules engine for NextTCG.
  * Mirrors the PostgreSQL SECURITY DEFINER logic in scripts/sql/all-migrations.sql
  * so the UI, preview mode, and automated tests share identical thresholds.
  */
@@ -101,7 +101,7 @@ export const BUYER_TIER_META: Record<BuyerTier, { label: string; badgeClass: str
   novo: {
     label: "Novo",
     badgeClass: "bg-muted text-muted-foreground",
-    description: "Primeiros passos no PokePlace.",
+    description: "Primeiros passos no NextTCG.",
   },
   regular: {
     label: "Colecionador",

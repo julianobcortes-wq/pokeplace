@@ -6,6 +6,7 @@ import { PageShell } from "@/components/SiteHeader";
 import { isSupabaseConfigured } from "@/lib/runtime-config";
 import { supabase } from "@/integrations/supabase/client";
 import { BRAND } from "@/lib/format";
+import { Logo } from "@/components/SiteHeader";
 
 const safeNext = (n?: string) => (n && n.startsWith("/") && !n.startsWith("//") ? n : "/");
 
@@ -94,7 +95,7 @@ function AuthPage() {
     <PageShell>
       <main className="mx-auto max-w-md px-4 py-8 md:py-12">
         <div className="rounded-3xl border border-border bg-card p-7 shadow-float">
-          <p className="num text-[11px] uppercase tracking-[0.2em] text-primary">{BRAND.name}</p>
+          <Logo imgClass="h-16" />
           <h1 className="mt-1 text-3xl font-extrabold">
             {mode === "in" ? "Entrar na conta" : mode === "up" ? "Criar conta" : "Recuperar senha"}
           </h1>

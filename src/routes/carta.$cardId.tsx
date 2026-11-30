@@ -677,11 +677,11 @@ function PriceHistory({ cardId, quote, fx }: { cardId: string; quote: CardQuote 
 
       <p className="mt-3 text-[11px] text-muted-foreground">
         {dbPoints.length > 0
-          ? "Histórico registrado no banco PokePlace a partir de observações diárias e vendas liquidadas."
+          ? "Histórico registrado no banco NextTCG a partir de observações diárias e vendas liquidadas."
           : activeMode === "brl"
             ? `Referência convertida para reais (US$ 1 ≈ ${money(fx.USD, "BRL")} · € 1 ≈ ${money(fx.EUR, "BRL")}) a partir das cotações públicas da TCGdex enquanto o histórico nacional acumula.`
             : fromWindows
-              ? "Série ancorada nas médias públicas de 1, 7 e 30 dias da Cardmarket (via TCGdex). Não representa vendas liquidadas no PokePlace."
+              ? "Série ancorada nas médias públicas de 1, 7 e 30 dias da Cardmarket (via TCGdex). Não representa vendas liquidadas no NextTCG."
               : "Curva de referência ancorada no preço de mercado TCGplayer (TCGdex) enquanto o histórico diário acumula no banco."}{" "}
         3 meses grátis; períodos maiores no Collector Pro.
       </p>

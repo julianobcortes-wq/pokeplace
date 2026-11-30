@@ -36,7 +36,7 @@ export const DISPUTE_REASON: Record<string, string> = {
   regret_7d: "Arrependimento — 7 dias (CDC Art. 49)",
   other: "Outro",
 };
-export const DISPUTE_STATUS: Record<string, string> = { open: "Aguardando a loja", seller_responded: "Loja respondeu", escalated: "Em mediação PokePlace", resolved_refund: "Resolvido: reembolso total", resolved_partial: "Resolvido: reembolso parcial", resolved_seller: "Resolvido a favor da loja" };
+export const DISPUTE_STATUS: Record<string, string> = { open: "Aguardando a loja", seller_responded: "Loja respondeu", escalated: "Em mediação NextTCG", resolved_refund: "Resolvido: reembolso total", resolved_partial: "Resolvido: reembolso parcial", resolved_seller: "Resolvido a favor da loja" };
 
 /* ---------- Notificações ---------- */
 export function NotificationBell({ userId }: { userId: string }) {
@@ -207,7 +207,7 @@ export function OrderChat({ orderId, sellerId, mine }: { orderId: string; seller
       <summary className="cursor-pointer font-medium">Mensagens com {mine === "buyer" ? "a loja" : "o comprador"} ({data.length})</summary>
       <div className="mt-2 max-h-60 space-y-2 overflow-auto">{data.map((m) => <p key={m.id} className="rounded bg-muted p-2"><span className="text-xs text-muted-foreground">{new Date(m.created_at).toLocaleString("pt-BR")}</span><br />{m.body}</p>)}</div>
       <div className="mt-2 flex gap-2"><input value={body} onChange={(e) => setBody(e.target.value)} maxLength={2000} className={f} placeholder="Mensagem (contatos externos são ocultados)" /><Button size="sm" onClick={send} disabled={!body.trim()}>Enviar</Button></div>
-      <p className="mt-1 text-[11px] text-muted-foreground">Negocie sempre por aqui: pagamentos por fora não têm a proteção PokePlace.</p>
+      <p className="mt-1 text-[11px] text-muted-foreground">Negocie sempre por aqui: pagamentos por fora não têm a proteção NextTCG.</p>
     </details>
   );
 }
@@ -262,7 +262,7 @@ export function DisputeThread({
     toast.success("Evidência anexada");
   };
   const reply = async (escalate = false) => {
-    const msg = body || "Solicito mediação da PokePlace.";
+    const msg = body || "Solicito mediação da NextTCG.";
     let res = attachments.length > 0
       ? await dbRpc("reply_dispute_with_attachments", {
           _dispute_id: dispute.id,
@@ -316,7 +316,7 @@ export function DisputeThread({
       )}
       {done && (
         <div className="rounded-lg border border-success/30 bg-success/10 p-2.5 text-xs">
-          <p className="font-semibold">Decisão da mediação PokePlace</p>
+          <p className="font-semibold">Decisão da mediação NextTCG</p>
           <p className="mt-0.5">{dispute.resolution_note} {Number(dispute.resolution_amount) > 0 && `· Valor: ${money(Number(dispute.resolution_amount))}`}</p>
         </div>
       )}
@@ -373,7 +373,7 @@ export function DisputeThread({
         </div>
         <div className="flex flex-wrap gap-2">
           {role !== "admin" && <Button size="sm" onClick={() => reply()} disabled={!body.trim()}>Responder</Button>}
-          {role !== "admin" && dispute.status !== "escalated" && <Button size="sm" variant="outline" onClick={() => reply(true)}>Pedir mediação PokePlace</Button>}
+          {role !== "admin" && dispute.status !== "escalated" && <Button size="sm" variant="outline" onClick={() => reply(true)}>Pedir mediação NextTCG</Button>}
           {role === "admin" && <>
             <Button size="sm" onClick={() => resolve("resolved_refund")}>Reembolso total</Button>
             <input value={amount} onChange={(e) => setAmount(e.target.value)} type="number" min={0} step="0.01" placeholder="R$ parcial" className="w-28 rounded border border-input px-2 text-sm" />

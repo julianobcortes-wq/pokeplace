@@ -667,7 +667,7 @@ function printShippingLabel(opts: {
   win.document.write(`<!doctype html><html><head><title>Etiqueta #${esc(opts.orderId.slice(0, 8))}</title>
   <style>body{font-family:system-ui,sans-serif;padding:24px;color:#111} .box{border:2px solid #111;border-radius:10px;padding:18px;max-width:420px} h1{margin:0 0 8px;font-size:18px} .meta{font-size:12px;color:#555;margin-bottom:12px} .dest{border-top:1px dashed #999;padding-top:12px;margin-top:12px} .big{font-size:16px;font-weight:700} .btn{margin-top:16px;padding:8px 16px;cursor:pointer} @media print{.btn{display:none}}</style></head>
   <body><div class="box">
-  <h1>PokePlace — Etiqueta de Envio</h1>
+  <h1>NextTCG — Etiqueta de Envio</h1>
   <div class="meta">Pedido #${esc(opts.orderId.slice(0, 8))} · Remetente: <b>${esc(opts.storeName)}</b></div>
   <div><strong>Conteúdo:</strong> ${opts.quantity}x ${esc(opts.cardName)}</div>
   ${opts.carrier || opts.tracking ? `<div style="margin-top:6px"><strong>Envio:</strong> ${esc(opts.carrier ?? "")} ${esc(opts.tracking ?? "")}</div>` : ""}
