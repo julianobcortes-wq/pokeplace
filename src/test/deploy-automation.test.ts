@@ -24,6 +24,7 @@ describe("Cloudflare + Wrangler deploy configuration", () => {
       compatibility_date: string;
       compatibility_flags: string[];
       workers_dev: boolean;
+      routes: { pattern: string; custom_domain: boolean }[];
       triggers: { crons: string[] };
       vars: Record<string, string>;
     };
@@ -31,6 +32,10 @@ describe("Cloudflare + Wrangler deploy configuration", () => {
     expect(cfg.compatibility_date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(cfg.compatibility_flags).toContain("nodejs_compat");
     expect(cfg.workers_dev).toBe(true);
+    expect(cfg.routes).toEqual([
+      { pattern: "nextcg.com.br", custom_domain: true },
+      { pattern: "www.nextcg.com.br", custom_domain: true },
+    ]);
     expect(cfg.triggers.crons).toEqual(["*/30 * * * *", "0 * * * *"]);
     expect(cfg.vars["ALLOW_SANDBOX_PAYMENTS"]).toBe("false");
   });

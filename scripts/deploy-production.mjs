@@ -26,6 +26,7 @@ import {
   configureSupabaseAuth,
   discoverCloudflareAccount,
   discoverWorkersSubdomain,
+  ensureWorkerCustomHostnames,
   extractDeployedWorkerUrl,
   generateCronSecret,
   resolvePermanentUrl,
@@ -298,6 +299,16 @@ async function main() {
   if (!permanentUrl) {
     throw new Error("Could not determine permanent Worker URL after wrangler deploy.");
   }
+
+  const hostnames = ["nextcg.com.br", "www.nextcg.com.br"];
+  console.log(`[deploy] Ensuring custom hostnames stay attached: ${hostnames.join(", ")}`);
+  const hostnameStatus = await ensureWorkerCustomHostnames({
+    token: cfToken,
+    accountId,
+    service: workerName,
+    hostnames,
+  });
+  console.log(`[deploy] Hostnames: ${JSON.stringify(hostnameStatus)}`);
 
   // 6. Configure Supabase Auth Site URL + Redirect URLs to match the permanent URL
   if (sbToken && sb.projectRef) {
